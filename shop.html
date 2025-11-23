@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stylezon - Shop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <i class="fas fa-shopping-cart"></i>
+            Stylezon
+        </a>
+        
+        <div class="search-container">
+            <select class="search-select">
+                <option>All</option>
+                <option>Electronics</option>
+                <option>Clothing</option>
+                <option>Home & Kitchen</option>
+            </select>
+            <input type="text" class="search-input" placeholder="Search products..." aria-label="Search products">
+            <button class="search-button" aria-label="Search">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+        
+        <div class="nav-links">
+            <a href="#" class="nav-item">
+                <i class="fas fa-user"></i>
+                Account
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-return"></i>
+                Returns
+            </a>
+            <div class="cart-container">
+                <a href="#" class="nav-item" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    Cart
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal" role="dialog" aria-labelledby="cartModalTitle">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3 id="cartModalTitle">Your Shopping Cart</h3>
+            <button class="close-cart" aria-label="Close cart modal">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart-message">Your cart is empty</div>
+        </div>
+        <div class="cart-total" id="cartTotal">Total: $0.00</div>
+        <button class="checkout-btn">Proceed to Checkout</button>
+    </div>
+
+    <div class="container">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> > <a href="shop.html">Shop</a> > <span>Search Results</span>
+        </div>
+
+        <div class="main-content">
+            <!-- Filters -->
+            <div class="filters-container">
+                <h2>Filters</h2>
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="categoryFilter">Category</label>
+                        <select id="categoryFilter" aria-label="Filter by category">
+                            <option value="">All Categories</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Clothing">Clothing</option>
+                            <option value="Home">Home & Kitchen</option>
+                            <option value="Sports">Sports & Outdoors</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="priceFilter">Price</label>
+                        <select id="priceFilter" aria-label="Filter by price">
+                            <option value="">Any Price</option>
+                            <option value="0-25">Under $25</option>
+                            <option value="25-50">$25 to $50</option>
+                            <option value="50-100">$50 to $100</option>
+                            <option value="100+">$100 & Above</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="ratingFilter">Avg. Customer Review</label>
+                        <select id="ratingFilter" aria-label="Filter by rating">
+                            <option value="">Any Rating</option>
+                            <option value="4">4 Stars & Up</option>
+                            <option value="3">3 Stars & Up</option>
+                            <option value="2">2 Stars & Up</option>
+                            <option value="1">1 Star & Up</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="shippingFilter">Shipping</label>
+                        <select id="shippingFilter" aria-label="Filter by shipping">
+                            <option value="">All Options</option>
+                            <option value="prime">Prime Free Delivery</option>
+                            <option value="free">Free Shipping</option>
+                            <option value="paid">Paid Shipping</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <button id="resetFilters">Reset Filters</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section">
+                <!-- Results Header -->
+                <div class="results-header">
+                    <div class="results-count"></div>
+                    <div class="sort-options">
+                        <label for="sortOption">Sort by:</label>
+                        <select id="sortOption" aria-label="Sort products">
+                            <option value="featured">Featured</option>
+                            <option value="priceAsc">Price: Low to High</option>
+                            <option value="priceDesc">Price: High to Low</option>
+                            <option value="nameAsc">Name: A-Z</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div class="results" id="productResults"></div>
+
+                <!-- Pagination -->
+                <div class="pagination" id="pagination"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Get to Know Us</h3>
+                <a href="#">Careers</a>
+                <a href="#">Blog</a>
+                <a href="#">About Stylezon</a>
+                <a href="#">Investor Relations</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Make Money with Us</h3>
+                <a href="#">Sell products</a>
+                <a href="#">Sell on Stylezon</a>
+                <a href="#">Become an Affiliate</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <a href="#">Your Account</a>
+                <a href="#">Returns & Replacements</a>
+                <a href="#">Help</a>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            &copy; 2025 Stylezon. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="js/products.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stylezon - Online Shopping</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <i class="fas fa-shopping-cart"></i>
+            Stylezon
+        </a>
+        
+        <div class="search-container">
+            <select class="search-select">
+                <option>All</option>
+                <option>Electronics</option>
+                <option>Clothing</option>
+                <option>Home & Kitchen</option>
+            </select>
+            <input type="text" class="search-input" placeholder="Search products..." aria-label="Search products" id="homeSearchInput">
+            <button class="search-button" aria-label="Search" onclick="performHomeSearch()">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+        
+        <div class="nav-links">
+            <a href="#" class="nav-item">
+                <i class="fas fa-user"></i>
+                Account
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-return"></i>
+                Returns
+            </a>
+            <div class="cart-container">
+                <a href="checkout.html" class="nav-item" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    Cart
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner Section -->
+    <section class="hero-section">
+        <div class="hero-carousel">
+            <div class="hero-slide active">
+                <div class="hero-content">
+                    <h1>Welcome to Stylezon</h1>
+                    <p>Discover amazing deals on thousands of products</p>
+                    <a href="shop.html" class="hero-button">Shop Now</a>
+                </div>
+            </div>
+            <div class="hero-slide">
+                <div class="hero-content">
+                    <h1>Free Shipping on Orders Over $25</h1>
+                    <p>Fast and reliable delivery to your doorstep</p>
+                    <a href="shop.html" class="hero-button">Browse Products</a>
+                </div>
+            </div>
+            <div class="hero-slide">
+                <div class="hero-content">
+                    <h1>Prime Member Benefits</h1>
+                    <p>Get exclusive deals and free delivery</p>
+                    <a href="shop.html" class="hero-button">Learn More</a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-indicators">
+            <span class="indicator active" data-slide="0"></span>
+            <span class="indicator" data-slide="1"></span>
+            <span class="indicator" data-slide="2"></span>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Shop by Category Section -->
+        <section class="category-section">
+            <h2 class="section-title">Shop by Category</h2>
+            <div class="category-grid">
+                <a href="shop.html?category=Electronics" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3>Electronics</h3>
+                    <p>Phones, Laptops & More</p>
+                </a>
+                <a href="shop.html?category=Clothing" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3>Clothing</h3>
+                    <p>Fashion & Apparel</p>
+                </a>
+                <a href="shop.html?category=Home" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Home & Kitchen</h3>
+                    <p>Furniture & Appliances</p>
+                </a>
+                <a href="shop.html?category=Sports" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Sports & Outdoors</h3>
+                    <p>Fitness & Camping</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- Today's Deals Section -->
+        <section class="deals-section">
+            <div class="section-header">
+                <h2 class="section-title">Today's Deals</h2>
+                <a href="shop.html" class="see-all-link">See all deals <i class="fas fa-chevron-right"></i></a>
+            </div>
+            <div class="deals-grid" id="dealsGrid">
+                <!-- Deals will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Best Sellers Section -->
+        <section class="bestsellers-section">
+            <div class="section-header">
+                <h2 class="section-title">Best Sellers</h2>
+                <a href="shop.html" class="see-all-link">View all <i class="fas fa-chevron-right"></i></a>
+            </div>
+            <div class="products-grid" id="bestsellersGrid">
+                <!-- Best sellers will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Customer Favorites Section -->
+        <section class="favorites-section">
+            <h2 class="section-title">Customer Favorites</h2>
+            <div class="products-grid" id="favoritesGrid">
+                <!-- Customer favorites will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Search Results Section (hidden by default) -->
+        <section class="search-results-section" id="searchResultsSection" style="display: none;">
+            <div class="section-header">
+                <h2 class="section-title">Search Results</h2>
+                <button class="close-search-results" onclick="closeSearchResults()" aria-label="Close search results">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+            <div class="results-count" id="searchResultsCount"></div>
+            <div class="products-grid" id="searchResultsGrid">
+                <!-- Search results will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="newsletter-section">
+            <div class="newsletter-content">
+                <h2>Stay Updated</h2>
+                <p>Subscribe to our newsletter and get exclusive deals delivered to your inbox</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="Enter your email address" required aria-label="Email address">
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Get to Know Us</h3>
+                <a href="#">Careers</a>
+                <a href="#">Blog</a>
+                <a href="#">About Stylezon</a>
+                <a href="#">Investor Relations</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Make Money with Us</h3>
+                <a href="#">Sell products</a>
+                <a href="#">Sell on Stylezon</a>
+                <a href="#">Become an Affiliate</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <a href="#">Your Account</a>
+                <a href="#">Returns & Replacements</a>
+                <a href="#">Help</a>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            &copy; 2025 Stylezon. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="js/products.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>
